@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Flask / SQLite
+instance/
+*.db
+*.sqlite3
+
+# Flask-Migrate (keep migrations/ folder but not compiled files)
+migrations/versions/*.pyc
+
+# Uploads (user-submitted files)
+app/static/uploads/
+
+# Logs
+*.log
+/tmp/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code local settings (personal, not team-wide)
+.claude/settings.local.json
+
+# User-specific files
+user_prompts.txt

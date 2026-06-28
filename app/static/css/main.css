@@ -1,0 +1,1044 @@
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #080d1a;
+      overflow: hidden;
+    }
+
+    #app { display: flex; flex-direction: column; height: 100vh; }
+
+    /* ── Header ── */
+    header {
+      height: 44px;
+      background: transparent;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(78, 109, 112, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 20px;
+      z-index: 20;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .app-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    #help-btn {
+      position: absolute;
+      top: 50%; right: 16px;
+      transform: translateY(-50%);
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #b0d5ce;
+      font-size: 13px; font-weight: 700;
+      font-family: inherit; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1; padding: 0;
+    }
+
+    #help-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    /* Hamburger menu — hidden on desktop, shown on mobile */
+    #menu-btn {
+      display: none;
+      align-items: center; justify-content: center;
+      width: 32px; height: 32px;
+      margin-right: 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #b0d5ce;
+      cursor: pointer; padding: 0;
+    }
+
+    #menu-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    /* On desktop the wrapper is transparent so cards float exactly as before */
+    #panels { display: contents; }
+
+    #menu-backdrop { display: none; }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .logo svg { flex-shrink: 0; }
+
+    /* ── Content ── */
+    #content {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar (floating, right) ── */
+    #sidebar {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      max-height: 420px;
+      width: 300px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+
+
+    /* ── Issue counts card ── */
+    #left-stack {
+      position: absolute;
+      top: calc(50% - 84px);
+      left: 16px;
+      width: 158px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #issue-counts,
+    #fixed-counts {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      padding: 10px 14px;
+    }
+
+    #fixed-counts { cursor: pointer; }
+
+    #issue-counts-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(142, 195, 185, 0.6);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .issue-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 0;
+    }
+
+    .issue-stat + .issue-stat {
+      border-top: 1px solid rgba(78, 109, 112, 0.2);
+      margin-top: 4px;
+      padding-top: 7px;
+    }
+
+    .issue-stat-icon { font-size: 14px; line-height: 1; }
+
+    /* Show/hide toggle for fixed issues — replaces the static icon in the Fixed card */
+    .fixed-toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: rgba(142, 195, 185, 0.75);
+      transition: color 0.15s;
+    }
+    .fixed-toggle-btn:hover { color: #b0d5ce; }
+    .fixed-toggle-btn .icon-eye-off { display: none; }
+    .fixed-toggle-btn.hidden-active { color: rgba(142, 195, 185, 0.45); }
+    .fixed-toggle-btn.hidden-active .icon-eye { display: none; }
+    .fixed-toggle-btn.hidden-active .icon-eye-off { display: flex; }
+
+    .issue-stat-label {
+      flex: 1;
+      font-size: 11px;
+      color: rgba(142, 195, 185, 0.7);
+    }
+
+    .issue-stat-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: #b0d5ce;
+    }
+
+    /* Open Issues total — slightly emphasised */
+    .issue-stat-open .issue-stat-label { color: rgba(142, 195, 185, 0.9); font-weight: 600; }
+    .issue-stat-open .issue-stat-count { color: #fff; }
+
+    /* Fixed row — clickable to reveal per-type breakdown */
+    .issue-stat-fixed:hover .issue-stat-label { color: #b0d5ce; }
+
+    .fixed-caret {
+      font-size: 17px;
+      color: rgba(142, 195, 185, 0.75);
+      transition: transform 0.15s;
+      margin-right: -2px;
+      line-height: 1;
+    }
+
+    .fixed-caret.open { transform: rotate(90deg); }
+
+    /* Inline dropdown — slides down inside the Fixed card */
+    #fixed-breakdown {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease, margin-top 0.25s ease, padding-top 0.25s ease, border-color 0.25s ease;
+      padding-left: 4px;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 1px solid transparent;
+    }
+
+    #fixed-breakdown.open {
+      max-height: 160px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top-color: rgba(78, 109, 112, 0.2);
+    }
+
+    .issue-substat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .issue-substat-label {
+      flex: 1;
+      font-size: 10.5px;
+      color: rgba(142, 195, 185, 0.55);
+    }
+
+    .issue-substat-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(176, 213, 206, 0.85);
+    }
+
+
+    /* ── Note type badge in sidebar ── */
+    .note-type-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-bottom: 3px;
+    }
+
+    .note-type-badge.bad-road         { background: rgba(255,152,0,0.18);  color: #ffb74d; }
+    .note-type-badge.pothole          { background: rgba(200,200,200,0.1); color: #aaa; }
+    .note-type-badge.unwanted-banner  { background: rgba(229,57,53,0.15);  color: #ef5350; }
+
+    #sidebar-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid rgba(78, 109, 112, 0.2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #sidebar-header h2 { font-size: 14px; font-weight: 700; color: #b0d5ce; }
+
+    #notes-count {
+      font-size: 11px;
+      background: rgba(48, 74, 125, 0.55);
+      color: rgba(142, 195, 185, 0.8);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    #notes-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    #notes-list::-webkit-scrollbar { width: 4px; }
+    #notes-list::-webkit-scrollbar-thumb { background: rgba(78, 109, 112, 0.45); border-radius: 4px; }
+
+    /* Empty state */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 10px;
+      color: rgba(142, 195, 185, 0.45);
+      font-size: 13px;
+      text-align: center;
+      padding: 32px 20px;
+      line-height: 1.6;
+    }
+
+    .empty-state .empty-icon { font-size: 36px; margin-bottom: 4px; }
+
+    /* Note item */
+    .note-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s, box-shadow 0.12s;
+      position: relative;
+    }
+
+    .note-item:hover {
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+    .note-item.active {
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+    .note-item + .note-item { border-top: 1px solid rgba(78, 109, 112, 0.18); }
+
+    .note-thumb {
+      width: 34px; height: 34px;
+      border-radius: 6px; object-fit: cover; flex-shrink: 0;
+    }
+
+    .note-thumb-placeholder {
+      width: 34px; height: 34px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+
+    .note-body { flex: 1; min-width: 0; padding-right: 40px; }
+
+    .note-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #b0d5ce;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .note-road {
+      font-size: 11px;
+      color: rgba(142, 195, 185, 0.55);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .note-preview {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .note-preview.muted { color: #555; font-style: italic; }
+
+    .note-coords {
+      font-size: 10px;
+      color: #555;
+      font-family: monospace;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* Item action buttons */
+    .note-actions {
+      position: absolute;
+      top: 8px; right: 6px;
+      display: flex;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+
+    .note-item:hover .note-actions { opacity: 1; }
+
+    .note-action-btn {
+      background: none; border: none;
+      color: rgba(142, 195, 185, 0.5); font-size: 14px;
+      cursor: pointer; padding: 3px 5px;
+      border-radius: 4px; line-height: 1;
+      transition: color 0.12s, background 0.12s;
+    }
+
+    .note-action-btn:hover { color: #b0d5ce; background: rgba(48, 74, 125, 0.5); }
+    .note-action-btn.delete:hover { color: #e53935; background: rgba(229,57,53,0.15); }
+
+    /* ── Map tile ── */
+    #map-tile {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #map { width: 100%; height: 100%; }
+
+
+
+    /* ── Road tooltip ── */
+    #road-tooltip {
+      position: absolute;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 6px;
+      pointer-events: auto;
+      cursor: pointer;
+      display: none;
+      white-space: nowrap;
+      z-index: 6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── Zoom indicator ── */
+    #zoom-indicator {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      padding: 5px 12px;
+      /* Default (below the marking zoom): white borders + white fonts */
+      border-color: rgba(255, 255, 255, 0.7);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 5;
+      pointer-events: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    #zoom-indicator .zoom-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    #zoom-indicator #zoom-level {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      min-width: 14px;
+      text-align: center;
+    }
+
+    /* Hint shown only while too far out to mark issues — slides in/out on the
+       16↔17 threshold crossing rather than popping. */
+    #zoom-indicator .zoom-hint {
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      max-width: 0;
+      opacity: 0;
+      transform: translateX(-8px);
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding-left: 0;
+      margin-left: -6px;            /* cancel the flex gap while collapsed */
+      border-left: 1px solid transparent;
+      transition: max-width 0.3s ease, opacity 0.25s ease, transform 0.3s ease,
+                  padding-left 0.3s ease, margin-left 0.3s ease, border-left-color 0.3s ease;
+    }
+
+    #zoom-indicator.locked .zoom-hint {
+      max-width: 220px;
+      opacity: 1;
+      transform: translateX(0);
+      padding-left: 6px;
+      margin-left: 2px;
+      border-left-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Zoomed in enough to mark issues — turn green */
+    #zoom-indicator.ready {
+      border-color: rgba(76, 175, 80, 0.8);
+      color: #81c784;
+    }
+
+    #zoom-indicator.ready .zoom-label { color: rgba(129, 199, 132, 0.85); }
+    #zoom-indicator.ready #zoom-level { color: #81c784; }
+
+    /* ── Start-up welcome modal ── */
+    #start-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 300; display: none;
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+
+    #start-overlay.open { display: flex; }
+
+    #start-modal {
+      background: rgba(13, 20, 48, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      width: min(640px, 100%);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+      padding: 26px 36px 22px;
+      animation: modalIn 0.2s ease-out;
+      text-align: center;
+    }
+
+    #start-modal h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #b0d5ce;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    #start-intro {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+      margin: 0 0 16px;
+    }
+
+    #start-message {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+      margin: 0 0 20px;
+      padding-left: 20px;
+      text-align: left;
+    }
+
+    #start-message li { margin-bottom: 8px; }
+    #start-message li:last-child { margin-bottom: 0; }
+
+    #start-ok {
+      background: #1a73e8; border: none;
+      border-radius: 8px; padding: 9px 26px;
+      font-size: 14px; font-weight: 600;
+      color: #fff; cursor: pointer; font-family: inherit;
+    }
+
+    #start-ok:hover { background: #1558b0; }
+
+    /* ── Double-click report menu ── */
+    #dblclick-menu {
+      position: absolute;
+      background: rgba(22, 22, 22, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      padding: 4px;
+      min-width: 152px;
+      z-index: 16;
+      display: none;
+      animation: menuIn 0.13s ease-out;
+    }
+
+    /* ── Road context menu ── */
+    #road-menu {
+      position: absolute;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      padding: 4px;
+      min-width: 168px;
+      z-index: 15;
+      display: none;
+      animation: menuIn 0.13s ease-out;
+    }
+
+    @keyframes menuIn {
+      from { transform: scale(0.92) translateY(4px); opacity: 0; }
+      to   { transform: scale(1)    translateY(0);   opacity: 1; }
+    }
+
+    #road-menu-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: #777;
+      padding: 7px 12px 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+      border-bottom: 1px solid #2a2a2a;
+      margin-bottom: 3px;
+    }
+
+    .road-menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      background: none;
+      border: none;
+      color: #ddd;
+      font-size: 13px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 7px;
+      font-family: inherit;
+      text-align: left;
+      transition: background 0.1s;
+    }
+
+    .road-menu-btn:hover { background: #2a2a2a; color: #fff; }
+    .road-menu-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+    .road-menu-btn svg { flex-shrink: 0; opacity: 0.7; }
+
+    /* ── Manual "Mark an issue" button + menu ── */
+    #mark-issue-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      padding: 8px 15px;
+      color: #b0d5ce;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    #mark-issue-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+
+    #mark-issue-btn.active {
+      border-color: rgba(255, 152, 0, 0.8);
+      color: #ffb74d;
+    }
+
+    #mark-issue-menu {
+      position: absolute;
+      top: 52px;
+      left: 12px;
+      z-index: 16;
+      display: none;
+      flex-direction: column;
+      background: rgba(22, 22, 22, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      padding: 4px;
+      min-width: 168px;
+      animation: menuIn 0.13s ease-out;
+    }
+
+    #mark-issue-menu.open { display: flex; }
+
+    /* Active-mode status bar (bottom-center of the map) */
+    #report-status {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: rgba(22, 22, 22, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 152, 0, 0.45);
+      border-radius: 999px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      padding: 8px 10px 8px 16px;
+      color: #f0f0f0;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    #report-status.open { display: flex; }
+
+    #report-cancel {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ddd;
+      font-size: 12px;
+      font-family: inherit;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    #report-cancel:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+
+    /* ── Error toast ── */
+    #error-msg {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      background: #323232; color: #fff;
+      font-size: 13px; padding: 10px 18px;
+      border-radius: 8px; display: none;
+      z-index: 100; white-space: nowrap;
+    }
+
+    /* ── Modal ── */
+    #modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200; display: none;
+      align-items: center; justify-content: center;
+    }
+
+    #modal-overlay.open { display: flex; }
+
+    #modal {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      width: min(480px, calc(100% - 32px));
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+      position: relative;
+    }
+
+    @keyframes modalIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+
+    #modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #modal-title { font-size: 15px; font-weight: 600; color: #b0d5ce; }
+
+    #modal-close {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: none; border: none;
+      cursor: pointer; padding: 4px;
+      color: #fff;
+      display: flex; align-items: center;
+      border-radius: 4px;
+    }
+
+    #modal-close:hover { color: #fff; background: rgba(255,255,255,0.15); }
+
+    #modal-body {
+      padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    #modal-coords {
+      font-size: 11px; color: rgba(142, 195, 185, 0.6);
+      font-family: monospace;
+    }
+
+    /* Area + Pincode row */
+    .location-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .location-row input {
+      flex: 1; border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px; padding: 9px 12px;
+      font-size: 13px; font-family: inherit;
+      background: rgba(0, 0, 0, 0.25); color: #ddd;
+      outline: none; transition: border-color 0.15s;
+      min-width: 0;
+    }
+
+    .location-row input:focus { border-color: #1a73e8; }
+    .location-row input::placeholder { color: rgba(142, 195, 185, 0.3); }
+
+    #note-pincode { flex: 0 0 110px; }
+
+    /* Road input */
+    #note-road {
+      width: 100%; border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px; padding: 9px 12px;
+      font-size: 13px; font-family: inherit;
+      background: rgba(0, 0, 0, 0.25); color: #ddd;
+      outline: none; transition: border-color 0.15s;
+    }
+
+    #note-road:focus { border-color: #1a73e8; }
+    #note-road::placeholder { color: rgba(142, 195, 185, 0.3); }
+
+    /* Read-only (geocoded) fields in edit mode */
+    #note-road[readonly],
+    .location-row input[readonly] {
+      color: rgba(221, 221, 221, 0.6);
+      cursor: default;
+    }
+    #note-road[readonly]:focus,
+    .location-row input[readonly]:focus { border-color: rgba(255, 255, 255, 0.15); }
+
+    /* Loading shimmer on road/area/pincode while geocoding */
+    .geocoding #note-road,
+    .geocoding .location-row input {
+      color: transparent;
+      background: linear-gradient(90deg, rgba(0,0,0,0.3) 25%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.3) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    #note-text {
+      width: 100%; height: 90px;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px; padding: 10px 12px;
+      font-size: 14px; font-family: inherit;
+      resize: vertical; outline: none;
+      background: rgba(0, 0, 0, 0.25); color: #ddd;
+      transition: border-color 0.15s;
+    }
+
+    #note-text:focus { border-color: #1a73e8; }
+    #note-text::placeholder { color: rgba(142, 195, 185, 0.3); }
+
+    #image-drop {
+      border: 2px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 8px; padding: 18px;
+      text-align: center; cursor: pointer;
+      color: rgba(142, 195, 185, 0.45); font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    #image-drop:hover, #image-drop.dragover {
+      border-color: #1a73e8;
+      background: rgba(26,115,232,0.06);
+      color: #1a73e8;
+    }
+
+    #image-drop svg { display: block; margin: 0 auto 6px; }
+    #note-image { display: none; }
+
+    #image-preview {
+      width: 100%; max-height: 180px;
+      object-fit: cover; border-radius: 8px; display: none;
+    }
+
+    #remove-image {
+      font-size: 12px; color: #e53935;
+      cursor: pointer; background: none;
+      border: none; padding: 0; display: none;
+      font-family: inherit;
+    }
+
+    #remove-image:hover { text-decoration: underline; }
+
+    #modal-footer {
+      display: flex; gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .modal-footer-btns { display: flex; gap: 10px; }
+
+    .btn-cancel {
+      background: none; border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px; padding: 8px 18px;
+      font-size: 14px; cursor: pointer;
+      color: rgba(142, 195, 185, 0.7); font-family: inherit;
+    }
+
+    .btn-cancel:hover { background: rgba(255, 255, 255, 0.08); color: #b0d5ce; }
+
+    .btn-save {
+      background: #1a73e8; border: none;
+      border-radius: 8px; padding: 8px 18px;
+      font-size: 14px; font-weight: 600;
+      color: #fff; cursor: pointer; font-family: inherit;
+    }
+
+    .btn-save:hover { background: #1558b0; }
+    .btn-save:disabled { background: #1a3a6e; cursor: default; color: #5a8acd; }
+
+    .btn-fix {
+      width: 100%;
+      background: rgba(46, 125, 50, 0.18);
+      border: 1px solid rgba(129, 199, 132, 0.5);
+      border-radius: 8px; padding: 10px 18px;
+      font-size: 14px; font-weight: 600;
+      color: #81c784; cursor: pointer; font-family: inherit;
+    }
+
+    .btn-fix:hover { background: rgba(46, 125, 50, 0.3); color: #a5d6a7; }
+    .btn-fix:disabled { opacity: 0.55; cursor: default; }
+
+    /* Fixed (resolved) sidebar items */
+    .note-item.fixed { opacity: 0.55; }
+    .note-fixed-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 600;
+      color: #81c784;
+      background: rgba(46, 125, 50, 0.25);
+      padding: 1px 7px; border-radius: 10px;
+      margin-top: 2px;
+    }
+
+    /* ── Delete confirmation modal ── */
+    #delete-confirm-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 250; display: none;
+      align-items: center; justify-content: center;
+    }
+
+    #delete-confirm-overlay.open { display: flex; }
+
+    #delete-confirm-modal {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      width: min(300px, calc(100% - 32px));
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      padding: 24px 20px 20px;
+      animation: modalIn 0.18s ease-out;
+      text-align: center;
+    }
+
+    #delete-confirm-msg {
+      font-size: 14px;
+      font-weight: 600;
+      color: #b0d5ce;
+      margin-bottom: 18px;
+    }
+
+    #delete-confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    #delete-confirm-actions .btn-cancel {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    .btn-delete-confirm {
+      background: #e53935; border: none;
+      border-radius: 8px; padding: 5px 12px;
+      font-size: 12px; font-weight: 600;
+      color: #fff; cursor: pointer; font-family: inherit;
+    }
+
+    .btn-delete-confirm:hover { background: #b71c1c; }
+
+    /* ── Google Maps InfoWindow (role="dialog") ── */
+    .gm-style-iw.gm-style-iw-c {
+      width: 170px !important;
+      max-width: 170px !important;
+      min-width: 170px !important;
+      padding: 4px 6px !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5) !important;
+    }
+
+    .gm-style-iw-d {
+      max-height: none !important;
+      overflow: hidden !important;
+    }
+
+    /* Tail/arrow under the bubble */
+    .gm-style .gm-style-iw-tc::after {
+      background: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .gm-style-iw button.gm-ui-hover-effect {
+      width: 22px !important;
+      height: 22px !important;
+      top: 5px !important;
+      right: 6px !important;
+    }
+
+    .gm-style-iw button.gm-ui-hover-effect > span {
+      width: 14px !important;
+      height: 14px !important;
+      margin: 4px !important;
+      background-color: #fff !important;
+    }

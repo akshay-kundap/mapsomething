@@ -1,0 +1,4 @@
+The site allows the public to mark the road issues.
+Zoom in and double-click on the map to report an issue.
+If the options don't pop up, zoom-in further and double-click the near by area and describe in the note.
+Avoid marking on the non-road areas.

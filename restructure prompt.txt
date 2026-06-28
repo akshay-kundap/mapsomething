@@ -1,0 +1,59 @@
+I have an existing Flask project for reporting road issues in Bengaluru. 
+It currently has basic map functionality using Google Maps API and a feature 
+to add road issues, but no proper structure, no database, and no API layer.
+
+I want to restructure and extend it into a production-ready app. 
+Please help me do this step by step without breaking existing functionality.
+
+--- CURRENT STATE ---
+  - app.py — Flask backend
+  - templates/index.html — frontend (HTML + inline JS/CSS)
+
+--- TARGET STRUCTURE ---
+bengaluru-road-issues/
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── extensions.py
+│   ├── models/
+│   │   ├── issue.py
+│   │   └── admin_user.py
+│   ├── routes/
+│   │   ├── main.py
+│   │   └── api/
+│   │       ├── issues.py
+│   │       └── auth.py
+│   ├── admin/
+│   │   └── views.py
+│   ├── services/
+│   │   └── issue_service.py
+│   ├── static/
+│   │   └── js/map.js
+│   └── templates/
+│       ├── base.html
+│       ├── index.html
+│       └── report.html
+├── migrations/
+├── .env
+├── requirements.txt
+└── run.py
+
+--- TECH STACK ---
+- Python, Flask, PostgreSQL
+- Flask-SQLAlchemy, Flask-Migrate, Flask-Admin
+- Flask-JWT-Extended, Flask-CORS
+- Google Maps JS API (key stored in .env)
+
+--- ISSUE MODEL ---
+- id, issue_type (bad_road / pothole), latitude, longitude, 
+  description, status (open/in_review/resolved), created_at
+
+--- WHAT I NEED ---
+Step 1: Restructure existing code into the target folder structure
+Step 2: Set up PostgreSQL connection with SQLAlchemy and create Issue model
+Step 3: Create REST API routes — POST /api/issues and GET /api/issues
+Step 4: Set up Flask-Admin panel with login for managing issues
+Step 5: Add Flask-CORS for mobile app support
+Step 6: Create a .env.example file listing all required environment variables
+
+Do one step at a time and confirm before moving to the next.
